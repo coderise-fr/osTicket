@@ -44,12 +44,17 @@ if (!defined('PCRS_VERSION')) {
      * Translate a theme string. osTicket's language pack wins when it has
      * the msgid; otherwise the theme catalogue of the current language;
      * otherwise the English msgid.
+     * With $own, the language pack is skipped: for a msgid whose meaning here
+     * differs from the pack's (the pack renders "Start" as "Début", which is
+     * wrong on a button).
      */
-    function pcrs__($msgid) {
+    function pcrs__($msgid, $own=false) {
         static $catalog = null;
-        $text = __($msgid);
-        if ($text !== $msgid)
-            return $text;
+        if (!$own) {
+            $text = __($msgid);
+            if ($text !== $msgid)
+                return $text;
+        }
         if ($catalog === null) {
             $catalog = array();
             $lang = (string) Internationalization::getCurrentLanguage();

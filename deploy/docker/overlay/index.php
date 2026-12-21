@@ -52,7 +52,7 @@ $pcrs_max = 6;
     <li><a class="choice" href="<?php echo ROOT_PATH; ?>open.php?topicId=<?php echo (int) $id; ?>">
       <span class="ci"><?php echo pcrs_sommet('ci-mark'); ?></span>
       <span class="c-name"><?php echo Format::htmlchars($name); ?></span>
-      <span class="go"><?php echo pcrs__('Start'); ?></span>
+      <span class="go"><?php echo pcrs__('Start', true); ?></span>
     </a></li>
 <?php
     }
@@ -60,7 +60,7 @@ $pcrs_max = 6;
     <li><a class="choice choice-more" href="<?php echo ROOT_PATH; ?>open.php">
       <span class="ci"><?php echo pcrs_icon('plus', 24); ?></span>
       <span class="c-name"><?php echo pcrs__('Another request'); ?></span>
-      <span class="go"><?php echo pcrs__('Start'); ?></span>
+      <span class="go"><?php echo pcrs__('Start', true); ?></span>
     </a></li>
 <?php
     } ?>

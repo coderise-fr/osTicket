@@ -185,7 +185,9 @@ Limites et écarts :
   `deploy/docker/overlay/include/i18n/`, voir `deploy/docker/overlay/README.md`).
 - Les 144 utilisations de chaînes propres au thème passent par `pcrs__()` : `__()` d'abord (le pack gagne s'il
   connaît la chaîne), puis le catalogue `include/client/parcours/i18n/<langue>.php` (fourni : `fr.php`),
-  sinon l'anglais. Même mécanisme que « Poste de travail ». Le catalogue n'est pas sous `include/i18n/`
+  sinon l'anglais (`pcrs__($msgid, true)` ignore le pack : utilisé pour « Start », que le pack rend par
+  « Début », faux sur un bouton, alors que le catalogue donne « Commencer »). Même mécanisme que
+  « Poste de travail ». Le catalogue n'est pas sous `include/i18n/`
   (un dossier là ferait apparaître une langue de plus dans osTicket).
 - Les textes Coderise du pied de page (délais, horaires, signature) sont des chaînes du thème ; les
   coordonnées (e-mail, téléphone, ville) ne sont pas traduites.
