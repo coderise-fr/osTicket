@@ -120,6 +120,7 @@ Règle de la CI : une clé qui fuit permet de charger une image arbitraire sur l
   nouvelle image, jamais depuis l'interface d'administration.
 - **CVE de l'image de base** : reconstruire régulièrement (la CI relance `apt-get upgrade` à chaque build sans
   cache) et scanner.
+- **La CI n'atteint plus le port 22 (constaté le 21/12/2026).** Le pare-feu DigitalOcean `SSH-PRODUCTION` n'autorise le port 22 que depuis une adresse (poste de l'administrateur) : l'étape « Send the image » du workflow expire (`Connection timed out`). Contournement utilisé : construire l'image depuis le commit (`git archive`, `docker build --target runtime`, étiquette `sha-<7>`), puis `docker save | gzip | ssh deploy@<ip> 'gunzip | docker load'` et `droplet/update.sh sha-<7>`. Pour rétablir la CI, ouvrir le port 22 aux adresses des exécuteurs GitHub (décision à prendre : cela élargit l'exposition SSH, protégée par la clé restreinte et `ufw limit`).
 - **Jetons** : le jeton DigitalOcean de la registry abandonnée a été retiré du Droplet ; le révoquer côté
   DigitalOcean et supprimer le secret GitHub `DIGITALOCEAN_ACCESS_TOKEN` s'ils ne le sont pas déjà.
 

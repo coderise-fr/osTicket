@@ -13,7 +13,17 @@ drapeau (visible parce qu'une langue secondaire est configurée) ouvre la saisie
 texte anglais reste la valeur de base. Le principe est décrit dans `docs/guide-utilisateur.md`,
 « Ce qui reste en anglais ».
 
-Ces textes sont de l'administration de production : rien n'est modifié dans le dépôt ni dans l'image.
+## État : appliqué en production le 21/12/2026
+
+Les traductions françaises des pages (accueil, remerciement, hors ligne, bannière de connexion), des 8 rubriques
+d'aide, des titres de formulaires et de 15 libellés de champs ont été saisies directement dans la table
+`ost_translation` (langue `fr`) ; l'anglais, langue principale, est inchangé. Sauvegarde avant : `/var/backups/osticket/osticket-2026-12-21-143714.sql` sur le Droplet.
+
+Piège : une traduction de **page** (type `article`) doit avoir `flags = 8` (« complexe »). Avec `flags = 0`,
+osTicket lève « Data consistency error. Translation is not complex » et les pages en français (accueil,
+connexion) affichent une erreur fatale. Les traductions de type `phrase` (rubriques, formulaires, champs) ont
+`flags = 0`. Le hachage est `substr(md5(étiquette), -16)` avec les étiquettes `page.name:body.<id>`,
+`topic.name.<id>`, `form.title.<id>` et `field.label.<id>`.
 
 ## 1. Pages (Admin > Gérer > Pages)
 
@@ -28,17 +38,12 @@ Texte actuel : « Welcome to the Support Center… ». Version française :
 
 (C'est la proposition du [README du thème](../deploy/themes/parcours/README.md), « Chaînes et langues ».)
 
-### Bannière de connexion client (type « banner-client », nommée « Sign In »)
+### Bannière de connexion client (type « banner-client »)
 
-Texte actuel : « Sign in to Coderise Support. To better serve you, we encourage our Clients to register for an
-account. » Gardez la variable déjà présente dans le texte anglais (celle qui donne « Coderise Support ») :
+Le titre est le **nom** de la page, le paragraphe est son **corps** :
 
-```html
-<h3><strong>Connexion à %{company.name}</strong></h3>
-<div>Pour mieux vous servir, nous invitons nos clients à créer un compte.</div>
-```
-
-Si l'anglais n'utilise pas `%{company.name}`, reprenez la même variable que lui.
+- Titre : « Connexion à %{company.name} » (anglais : « Sign in to %{company.name} »).
+- Corps : « Pour mieux vous servir, nous invitons nos clients à créer un compte. »
 
 ## 2. Rubriques d'aide (Admin > Gérer > Rubriques d'aide)
 
