@@ -7,8 +7,23 @@ SUPPORT_DOMAIN {
 
     header {
         Strict-Transport-Security "max-age=31536000"
+        # The helpdesk has no reason to be in a search engine. Sent on every response
+        # (404, redirects and .php included). Do NOT add a robots.txt "Disallow: /" for
+        # now: it would stop crawlers from reading this header on the URLs already known.
+        X-Robots-Tag "noindex, nofollow"
         -Server
     }
+
+    # Breaks a crawl loop: the language links of osTicket used to append "?lang=xx" to a
+    # URL that already had a query ("/?lang=fr?lang=fr", then "?lang=fr?lang=fr?lang=fr"...).
+    # A second "?" in the raw query is never legitimate here: redirect to the same path
+    # with the query cut before it. A URL with a single "?" is untouched, so no redirect
+    # loop. GET/HEAD only, so that a POST is never turned into a GET.
+    @double_query {
+        method GET HEAD
+        vars_regexp dq {http.request.uri.query} ^([^?]*)\?
+    }
+    redir @double_query {http.request.uri.path}?{http.regexp.dq.1} 301
 
     # Matches Apache LimitRequestBody (12 MB) and the PHP upload limits of the image.
     request_body {

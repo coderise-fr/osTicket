@@ -89,13 +89,19 @@ if (osTicket::is_ie())
         $langs = Internationalization::rfc1766(array_keys($all_langs));
         $qs = array();
         parse_str($_SERVER['QUERY_STRING'], $qs);
+        // Coderise: core osTicket appends "?lang=xx" to REQUEST_URI, which already holds
+        // the query ("/?lang=fr?lang=fr"), and crawlers then follow ever longer URLs.
+        // Build the URL from the path only and rebuild the query once.
+        $alt_base = '//' . $_SERVER['HTTP_HOST']
+            . htmlspecialchars(strtok($_SERVER['REQUEST_URI'], '?'));
+        $qs_default = $qs;
+        unset($qs_default['lang']);
         foreach ($langs as $L) {
             $qs['lang'] = $L; ?>
-        <link rel="alternate" href="//<?php echo $_SERVER['HTTP_HOST'] . htmlspecialchars($_SERVER['REQUEST_URI']); ?>?<?php
-            echo http_build_query($qs); ?>" hreflang="<?php echo $L; ?>" />
+        <link rel="alternate" href="<?php echo $alt_base . '?' . htmlspecialchars(http_build_query($qs)); ?>" hreflang="<?php echo $L; ?>" />
 <?php
         } ?>
-        <link rel="alternate" href="//<?php echo $_SERVER['HTTP_HOST'] . htmlspecialchars($_SERVER['REQUEST_URI']); ?>"
+        <link rel="alternate" href="<?php echo $alt_base . ($qs_default ? '?' . htmlspecialchars(http_build_query($qs_default)) : ''); ?>"
             hreflang="x-default" />
 <?php
     }
